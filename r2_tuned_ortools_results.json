@@ -1,0 +1,240 @@
+{
+  "hardware": "AMD Ryzen 7 5700U (8 cores / 16 threads, 31.3 GB RAM), OR-Tools 9.14.6206",
+  "fleet_policy": "Strictly uniform K_unif = min(N, max(K_min + 6, ceil(1.25 * K_min))) across all solvers (zero retry divergence)",
+  "stage1_tuning_40_train": [
+    {
+      "Config": "Tuned_PCI_GLS_CrossLNS_lam020",
+      "is_default_control": false,
+      "fs": "Parallel Cheapest Insertion",
+      "mh": "Guided Local Search (GLS)",
+      "params": {
+        "gls_lambda": 0.2,
+        "use_cross_exchange": true,
+        "use_relocate_neighbors": true,
+        "use_close_nodes_lns": true,
+        "lns_ms": 200
+      },
+      "n_feasible": 40,
+      "mean_final_gap_pct": 3.736,
+      "median_final_gap_pct": 3.54
+    },
+    {
+      "Config": "Tuned_Chr_GLS_CrossLNS_lam020",
+      "is_default_control": false,
+      "fs": "Christofides",
+      "mh": "Guided Local Search (GLS)",
+      "params": {
+        "gls_lambda": 0.2,
+        "use_cross_exchange": true,
+        "use_relocate_neighbors": true,
+        "use_close_nodes_lns": true,
+        "lns_ms": 200
+      },
+      "n_feasible": 40,
+      "mean_final_gap_pct": 3.854,
+      "median_final_gap_pct": 3.903
+    },
+    {
+      "Config": "Tuned_Chr_GLS_CrossLNS",
+      "is_default_control": false,
+      "fs": "Christofides",
+      "mh": "Guided Local Search (GLS)",
+      "params": {
+        "gls_lambda": 0.1,
+        "use_cross_exchange": true,
+        "use_relocate_neighbors": true,
+        "use_close_nodes_lns": true,
+        "lns_ms": 200
+      },
+      "n_feasible": 40,
+      "mean_final_gap_pct": 3.885,
+      "median_final_gap_pct": 3.278
+    },
+    {
+      "Config": "Tuned_Chr_GLS_lam050",
+      "is_default_control": false,
+      "fs": "Christofides",
+      "mh": "Guided Local Search (GLS)",
+      "params": {
+        "gls_lambda": 0.5
+      },
+      "n_feasible": 40,
+      "mean_final_gap_pct": 3.902,
+      "median_final_gap_pct": 3.31
+    },
+    {
+      "Config": "Tuned_Chr_GLS_lam020",
+      "is_default_control": false,
+      "fs": "Christofides",
+      "mh": "Guided Local Search (GLS)",
+      "params": {
+        "gls_lambda": 0.2
+      },
+      "n_feasible": 40,
+      "mean_final_gap_pct": 4.08,
+      "median_final_gap_pct": 3.68
+    },
+    {
+      "Config": "Tuned_Chr_GLS_reset",
+      "is_default_control": false,
+      "fs": "Christofides",
+      "mh": "Guided Local Search (GLS)",
+      "params": {
+        "gls_lambda": 0.1,
+        "gls_reset": true
+      },
+      "n_feasible": 40,
+      "mean_final_gap_pct": 4.294,
+      "median_final_gap_pct": 3.175
+    },
+    {
+      "Config": "Default_PCI_GLS",
+      "is_default_control": true,
+      "fs": "Parallel Cheapest Insertion",
+      "mh": "Guided Local Search (GLS)",
+      "params": {},
+      "n_feasible": 40,
+      "mean_final_gap_pct": 4.453,
+      "median_final_gap_pct": 3.92
+    },
+    {
+      "Config": "Default_Chr_GLS",
+      "is_default_control": true,
+      "fs": "Christofides",
+      "mh": "Guided Local Search (GLS)",
+      "params": {},
+      "n_feasible": 40,
+      "mean_final_gap_pct": 4.484,
+      "median_final_gap_pct": 3.523
+    },
+    {
+      "Config": "Tuned_Chr_GLS_lam005",
+      "is_default_control": false,
+      "fs": "Christofides",
+      "mh": "Guided Local Search (GLS)",
+      "params": {
+        "gls_lambda": 0.05
+      },
+      "n_feasible": 40,
+      "mean_final_gap_pct": 4.76,
+      "median_final_gap_pct": 3.631
+    }
+  ],
+  "selected_tuned_config": {
+    "id": "Tuned_PCI_GLS_CrossLNS_lam020",
+    "fs": "Parallel Cheapest Insertion",
+    "mh": "Guided Local Search (GLS)",
+    "params": {
+      "gls_lambda": 0.2,
+      "use_cross_exchange": true,
+      "use_relocate_neighbors": true,
+      "use_close_nodes_lns": true,
+      "lns_ms": 200
+    },
+    "is_default_control": false
+  },
+  "stage2_test200_hardware_matched": {
+    "Tuned_OR": {
+      "Gap_Query_Pct": 4.34,
+      "Gap_EqualInst_Pct": 3.73,
+      "Gap_EqualInst_CI95": [
+        3.25,
+        4.21
+      ],
+      "Gain_vs_Default_Chr_Pct": 0.66,
+      "Gain_vs_Default_Chr_CI95": [
+        0.27,
+        1.09
+      ],
+      "Wilcoxon_p_vs_Default_Chr": 0.0007372401342935077,
+      "Gain_vs_Tuned_OR_Pct": 0.0,
+      "Gain_vs_Tuned_OR_CI95": [
+        0.0,
+        0.0
+      ],
+      "Wilcoxon_p_vs_Tuned_OR": 1.0
+    },
+    "Default_Chr_GLS": {
+      "Gap_Query_Pct": 4.8,
+      "Gap_EqualInst_Pct": 4.11,
+      "Gap_EqualInst_CI95": [
+        3.58,
+        4.62
+      ],
+      "Gain_vs_Default_Chr_Pct": 0.0,
+      "Gain_vs_Default_Chr_CI95": [
+        0.0,
+        0.0
+      ],
+      "Wilcoxon_p_vs_Default_Chr": 1.0,
+      "Gain_vs_Tuned_OR_Pct": -0.67,
+      "Gain_vs_Tuned_OR_CI95": [
+        -1.1,
+        -0.27
+      ],
+      "Wilcoxon_p_vs_Tuned_OR": 0.0007372401342935077
+    },
+    "Default_PCI_GLS": {
+      "Gap_Query_Pct": 5.25,
+      "Gap_EqualInst_Pct": 4.53,
+      "Gap_EqualInst_CI95": [
+        3.98,
+        5.06
+      ],
+      "Gain_vs_Default_Chr_Pct": -0.29,
+      "Gain_vs_Default_Chr_CI95": [
+        -0.73,
+        0.14
+      ],
+      "Wilcoxon_p_vs_Default_Chr": 0.09261560170164916,
+      "Gain_vs_Tuned_OR_Pct": -0.96,
+      "Gain_vs_Tuned_OR_CI95": [
+        -1.31,
+        -0.66
+      ],
+      "Wilcoxon_p_vs_Tuned_OR": 2.874765937168764e-10
+    },
+    "Ranker_with_t": {
+      "Gap_Query_Pct": 4.13,
+      "Gap_EqualInst_Pct": 3.57,
+      "Gap_EqualInst_CI95": [
+        3.08,
+        4.07
+      ],
+      "Gain_vs_Default_Chr_Pct": 1.08,
+      "Gain_vs_Default_Chr_CI95": [
+        0.64,
+        1.52
+      ],
+      "Wilcoxon_p_vs_Default_Chr": 6.096239204106141e-05,
+      "Gain_vs_Tuned_OR_Pct": 0.42,
+      "Gain_vs_Tuned_OR_CI95": [
+        0.11,
+        0.75
+      ],
+      "Wilcoxon_p_vs_Tuned_OR": 0.18077604195194785
+    },
+    "Ranker_no_t": {
+      "Gap_Query_Pct": 4.13,
+      "Gap_EqualInst_Pct": 3.58,
+      "Gap_EqualInst_CI95": [
+        3.09,
+        4.08
+      ],
+      "Gain_vs_Default_Chr_Pct": 1.1,
+      "Gain_vs_Default_Chr_CI95": [
+        0.69,
+        1.52
+      ],
+      "Wilcoxon_p_vs_Default_Chr": 5.1599044493606606e-06,
+      "Gain_vs_Tuned_OR_Pct": 0.44,
+      "Gain_vs_Tuned_OR_CI95": [
+        0.13,
+        0.78
+      ],
+      "Wilcoxon_p_vs_Tuned_OR": 0.420388916867545
+    }
+  },
+  "n_test_queries": 19005,
+  "total_elapsed_min": 92.16
+}
