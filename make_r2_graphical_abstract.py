@@ -91,50 +91,50 @@ c1_lines = [
 for idx, ln in enumerate(c1_lines):
     ax.text(1.94, 5.02 - idx * 0.23, ln, fontsize=7.9, color="#1f2937", ha="left", va="center")
 
-ax.text(2.08, 3.24, "Interactive DSS Time Budget", fontsize=10.0, fontweight="bold", color="#111827", ha="center")
-ax.add_patch(patches.FancyBboxPatch((0.52, 2.58), 3.12, 0.48, boxstyle="round,pad=0.03,rounding_size=0.10",
+ax.text(2.08, 3.52, "Interactive DSS Time Budget", fontsize=10.0, fontweight="bold", color="#111827", ha="center")
+ax.add_patch(patches.FancyBboxPatch((0.52, 2.86), 3.12, 0.46, boxstyle="round,pad=0.03,rounding_size=0.10",
                                     facecolor="white", edgecolor="#3b82f6", lw=1.3))
-ax.text(2.08, 2.82, "$T_i = \\min(0.5\\,N_i,\\; 60\\,\\mathrm{s})$", fontsize=10.8, fontweight="bold", color="#1d4ed8", ha="center", va="center")
+ax.text(2.08, 3.09, "$T_i = \\min(0.5\\,N_i,\\; 60\\,\\mathrm{s})$", fontsize=10.8, fontweight="bold", color="#1d4ed8", ha="center", va="center")
 
 # Mini budget plot
-ax_b = fig.add_axes([0.048, 0.145, 0.175, 0.175], facecolor="white")
+ax_b = fig.add_axes([0.052, 0.195, 0.168, 0.175], facecolor="white")
 nv = np.linspace(30, 200, 100); tv = np.minimum(0.5 * nv, 60.0)
 ax_b.fill_between(nv, 0, tv, color="#dbeafe", alpha=0.8)
 ax_b.plot(nv, tv, color="#1d4ed8", lw=2.0)
 ax_b.axhline(60, color="#dc2626", ls="--", lw=1.1)
-ax_b.text(132, 63, "60 s DSS Ceiling", fontsize=7.5, fontweight="bold", color="#dc2626")
+ax_b.text(130, 63, "60 s DSS Ceiling", fontsize=7.4, fontweight="bold", color="#dc2626")
 ax_b.set_xlim(30, 200); ax_b.set_ylim(0, 74)
 ax_b.set_xticks([30, 60, 120, 200]); ax_b.set_yticks([15, 30, 60])
-ax_b.tick_params(labelsize=7.5)
-ax_b.set_xlabel("Customers $N$", fontsize=7.8, fontweight="bold")
-ax_b.set_ylabel("Budget $T$ (s)", fontsize=7.8, fontweight="bold")
+ax_b.tick_params(labelsize=7.4)
+ax_b.set_xlabel("Customers $N$", fontsize=7.8, fontweight="bold", labelpad=2)
+ax_b.set_ylabel("Budget $T$ (s)", fontsize=7.8, fontweight="bold", labelpad=2)
 ax_b.spines["top"].set_visible(False); ax_b.spines["right"].set_visible(False)
 
 ax.text(2.08, 0.56, "Synchronous response • 0.5 s checkpoints\n95,635 total queries (19,005 test queries)",
         fontsize=7.8, color="#374151", ha="center", va="center")
 
 # --- CARD 2 CONTENT ---
-ax.text(6.04, 5.36, "Google OR-Tools Portfolio (3 × 3 = 9)", fontsize=10.0, fontweight="bold", color="#111827", ha="center")
-ax.add_patch(patches.FancyBboxPatch((4.48, 3.36), 3.12, 1.82, boxstyle="round,pad=0.04,rounding_size=0.10",
+ax.text(6.04, 5.40, "Google OR-Tools Portfolio (3 × 3 = 9)", fontsize=10.0, fontweight="bold", color="#111827", ha="center")
+ax.add_patch(patches.FancyBboxPatch((4.48, 3.30), 3.12, 1.92, boxstyle="round,pad=0.04,rounding_size=0.10",
                                     facecolor="white", edgecolor="#fdba74", lw=1.2))
-ax.text(4.62, 4.98, "3 Construction Heuristics:", fontsize=8.4, fontweight="bold", color="#c2410c")
-ax.text(4.68, 4.72, "• Parallel Cheapest Insertion (PCI)\n• Christofides Algorithm\n• Clarke & Wright Savings",
-        fontsize=7.9, color="#1f2937", va="top")
-ax.text(4.62, 4.06, "× 3 Local Search Metaheuristics:", fontsize=8.4, fontweight="bold", color="#c2410c")
-ax.text(4.68, 3.80, "• Guided Local Search (GLS)\n• Tabu Search (TS)  • Simulated Annealing (SA)",
-        fontsize=7.9, color="#1f2937", va="top")
+ax.text(4.62, 5.04, "3 Construction Heuristics:", fontsize=8.4, fontweight="bold", color="#c2410c")
+ax.text(4.68, 4.82, "• Parallel Cheapest Insertion (PCI)\n• Christofides Algorithm\n• Clarke & Wright Savings",
+        fontsize=7.9, color="#1f2937", va="top", linespacing=1.28)
+ax.text(4.62, 4.10, "× 3 Local Search Metaheuristics:", fontsize=8.4, fontweight="bold", color="#c2410c")
+ax.text(4.68, 3.88, "• Guided Local Search (GLS)\n• Tabu Search (TS)\n• Simulated Annealing (SA)",
+        fontsize=7.9, color="#1f2937", va="top", linespacing=1.28)
 
-ax.text(6.04, 3.06, "Fixed-Cohort Crossovers ($N \\geq 120$)", fontsize=9.8, fontweight="bold", color="#111827", ha="center")
-ax_c = fig.add_axes([0.296, 0.145, 0.175, 0.24], facecolor="white")
+ax.text(6.04, 3.04, "Fixed-Cohort Crossovers ($N \\geq 120$)", fontsize=9.8, fontweight="bold", color="#111827", ha="center")
+ax_c = fig.add_axes([0.298, 0.195, 0.172, 0.205], facecolor="white")
 ax_c.plot(ts_plot, c_sav, color="#ea580c", lw=1.8, label="Savings+GLS (leads $t\\leq 2$ s)")
 ax_c.plot(ts_plot, c_chr, color="#1d4ed8", lw=1.8, label="Christof.+GLS (overtakes)")
 ax_c.plot(ts_plot, c_pci, color="#0d9488", lw=1.6, ls="--", label="PCI+GLS")
 ax_c.axvline(2.0, color="#6b7280", ls=":", lw=1.0)
 ax_c.set_xlim(0.5, 60); ax_c.set_ylim(4.6, 11.2)
 ax_c.tick_params(labelsize=7.4)
-ax_c.set_xlabel("Runtime Budget $t$ (s)", fontsize=7.8, fontweight="bold")
-ax_c.set_ylabel("Gap to BKS (%)", fontsize=7.8, fontweight="bold")
-ax_c.legend(loc="upper right", fontsize=6.6, framealpha=0.92)
+ax_c.set_xlabel("Runtime Budget $t$ (s)", fontsize=7.8, fontweight="bold", labelpad=2)
+ax_c.set_ylabel("Gap to BKS (%)", fontsize=7.8, fontweight="bold", labelpad=2)
+ax_c.legend(loc="upper right", fontsize=6.5, framealpha=0.92)
 ax_c.spines["top"].set_visible(False); ax_c.spines["right"].set_visible(False)
 
 ax.text(6.04, 0.56, "Zero composition bias ($n=463$ constant):\nSavings leads $t\\leq 2$ s; GLS overtakes by 2.5–5 s",
@@ -174,8 +174,8 @@ ax.text(13.94, 4.96, "+1.27% Cost Reduction vs. SBS", fontsize=10.2, fontweight=
 ax.text(13.94, 4.66, "Captures 62.6% of VBS Margin (+2.03%, $p_{\\mathrm{Holm}}<10^{-7}$)",
         fontsize=7.5, fontweight="bold", color="#166534", ha="center")
 
-# Bar chart
-ax_bar = fig.add_axes([0.842, 0.285, 0.132, 0.255], facecolor="#ecfdf5")
+# Bar chart (horizontally centered inside Card 4)
+ax_bar = fig.add_axes([0.822, 0.285, 0.132, 0.255], facecolor="#ecfdf5")
 ax_bar.set_title("Mean Gap to BKS (% ↓)", fontsize=8.4, fontweight="bold", color="#111827", pad=5)
 m_lbls = ["Default", "PCI+GLS", "Chr.+GLS", "Sched. (t/2)", "Ranker", "VBS"]
 m_vals = [6.83, 5.16, 4.86, 4.75, 4.18, 3.14]
@@ -185,7 +185,7 @@ ax_bar.barh(yp, m_vals, color=m_cols, height=0.62)
 for i, v in enumerate(m_vals):
     ax_bar.text(v + 0.18, i, f"{v:.2f}%", va="center", ha="left", fontsize=7.3, fontweight="bold", color="#111827")
 ax_bar.set_yticks(yp); ax_bar.set_yticklabels(m_lbls, fontsize=7.5, fontweight="bold")
-ax_bar.invert_yaxis(); ax_bar.set_xlim(0, 8.9); ax_bar.set_xticks([0, 2, 4, 6, 8])
+ax_bar.invert_yaxis(); ax_bar.set_xlim(0, 9.2); ax_bar.set_xticks([0, 2, 4, 6, 8])
 ax_bar.tick_params(axis="x", labelsize=7.2)
 ax_bar.spines["top"].set_visible(False); ax_bar.spines["right"].set_visible(False)
 
