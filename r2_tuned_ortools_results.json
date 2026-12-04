@@ -152,7 +152,13 @@
         0.0,
         0.0
       ],
-      "Wilcoxon_p_vs_Tuned_OR": 1.0
+      "Wilcoxon_p_vs_Tuned_OR": 1.0,
+      "Gain_vs_Default_PCI_Pct": 0.95,
+      "Gain_vs_Default_PCI_CI95": [
+        0.66,
+        1.29
+      ],
+      "Wilcoxon_p_vs_Default_PCI": 2.874765937168764e-10
     },
     "Default_Chr_GLS": {
       "Gap_Query_Pct": 4.8,
@@ -172,7 +178,13 @@
         -1.1,
         -0.27
       ],
-      "Wilcoxon_p_vs_Tuned_OR": 0.0007372401342935077
+      "Wilcoxon_p_vs_Tuned_OR": 0.0007372401342935077,
+      "Gain_vs_Default_PCI_Pct": 0.29,
+      "Gain_vs_Default_PCI_CI95": [
+        -0.14,
+        0.72
+      ],
+      "Wilcoxon_p_vs_Default_PCI": 0.09261560170164916
     },
     "Default_PCI_GLS": {
       "Gap_Query_Pct": 5.25,
@@ -192,7 +204,13 @@
         -1.31,
         -0.66
       ],
-      "Wilcoxon_p_vs_Tuned_OR": 2.874765937168764e-10
+      "Wilcoxon_p_vs_Tuned_OR": 2.874765937168764e-10,
+      "Gain_vs_Default_PCI_Pct": 0.0,
+      "Gain_vs_Default_PCI_CI95": [
+        0.0,
+        0.0
+      ],
+      "Wilcoxon_p_vs_Default_PCI": 1.0
     },
     "Ranker_with_t": {
       "Gap_Query_Pct": 4.13,
@@ -212,7 +230,13 @@
         0.11,
         0.75
       ],
-      "Wilcoxon_p_vs_Tuned_OR": 0.18077604195194785
+      "Wilcoxon_p_vs_Tuned_OR": 0.18077604195194785,
+      "Gain_vs_Default_PCI_Pct": 1.37,
+      "Gain_vs_Default_PCI_CI95": [
+        0.97,
+        1.82
+      ],
+      "Wilcoxon_p_vs_Default_PCI": 2.299e-08
     },
     "Ranker_no_t": {
       "Gap_Query_Pct": 4.13,
@@ -232,7 +256,13 @@
         0.13,
         0.78
       ],
-      "Wilcoxon_p_vs_Tuned_OR": 0.420388916867545
+      "Wilcoxon_p_vs_Tuned_OR": 0.420388916867545,
+      "Gain_vs_Default_PCI_Pct": 1.39,
+      "Gain_vs_Default_PCI_CI95": [
+        0.98,
+        1.84
+      ],
+      "Wilcoxon_p_vs_Default_PCI": 1.315e-07
     }
   },
   "n_test_queries": 19005,

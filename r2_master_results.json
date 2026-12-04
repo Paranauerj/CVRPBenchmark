@@ -3945,5 +3945,16 @@
         "VBS_Gap": 3.51
       }
     ]
+  },
+  "hgs_10min_ref_log_audit": {
+    "source_file": "hgs_gaetano_benchmark_20500913_125057.xlsx",
+    "total_rows": 492,
+    "zero_diff_rows": 434,
+    "zero_diff_pct": 88.21,
+    "mean_avg_vs_best_pct": 0.00479,
+    "overlap_with_tcvrp_1000": 48,
+    "overlap_zero_diff_rows": 38,
+    "overlap_zero_diff_pct": 79.17,
+    "overlap_mean_avg_vs_best_pct": 0.01325
   }
 }
