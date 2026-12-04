@@ -193,7 +193,7 @@ ax_bar.spines["top"].set_visible(False); ax_bar.spines["right"].set_visible(Fals
 ax.add_patch(patches.FancyBboxPatch((12.38, 0.42), 3.12, 1.24, boxstyle="round,pad=0.04,rounding_size=0.10",
                                     facecolor="white", edgecolor="#3b82f6", lw=1.3))
 ax.text(13.94, 1.44, "Transfer & Scope (OR-Tools CVRP)", fontsize=8.4, fontweight="bold", color="#1d4ed8", ha="center")
-ax.text(13.94, 0.90, "CVRPLIB Set X ($n=22$): 5.16% gap vs.\n5.92% PCI+GLS & 5.83% Chr.+GLS ($p=0.041$)\nBeats Tuned OR-Tools (+0.42% matched HW)\nScope: OR-Tools configs (HGS-CVRP: 0.043%)",
+ax.text(13.94, 0.90, "CVRPLIB Set X ($n=22$): 5.16% gap vs.\n5.92% PCI+GLS & 5.83% Chr.+GLS ($p=0.041$)\nvs. Tuned OR-Tools: +0.42% agg. cost ($p=0.181$)\nScope: OR-Tools configs (HGS-CVRP: 0.043%)",
         fontsize=6.9, color="#374151", ha="center", va="center")
 
 plt.savefig(os.path.join(PAPER_DIR, "graphical_abstract.png"), dpi=300)

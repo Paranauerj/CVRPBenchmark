@@ -843,11 +843,13 @@ def main():
     metrics_dict["Uniform Random Selection (1/9)"]["Exact_Match_Pct"] = round(100.0 / 9.0, 2)
     metrics_dict["Uniform Random Selection (1/9)"]["VBS_Match_Pct"] = round(float(test_df["Num_Winners"].mean() / 9.0 * 100.0), 2)
 
-    # Virtual Best Solver (Oracle)
-    p_vbs = test_df["Best_Algorithm"].values
-    metrics_dict["Virtual Best Solver (Oracle)"], inst_aggs["Virtual Best Solver (Oracle)"], _, _ = evaluate_predictions(
-        test_df, p_vbs, alg_names, sbs_primary, sbs_secondary, inst_order_test
+    # Virtual Best Solver (Oracle) — evaluated directly on exact Best_Cost to avoid 1e-2 tie tolerance artifacts
+    vbs_costs = test_df["Best_Cost"].values
+    metrics_dict["Virtual Best Solver (Oracle)"], inst_aggs["Virtual Best Solver (Oracle)"], _, _ = evaluate_cost_vector(
+        test_df, vbs_costs, alg_names, sbs_primary, sbs_secondary, inst_order_test
     )
+    metrics_dict["Virtual Best Solver (Oracle)"]["Exact_Match_Pct"] = 100.0
+    metrics_dict["Virtual Best Solver (Oracle)"]["VBS_Match_Pct"] = 100.0
 
     results["test200_T60_evaluation"] = metrics_dict
 

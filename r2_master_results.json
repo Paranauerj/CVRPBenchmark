@@ -2859,8 +2859,8 @@
       "Regret_Median_Pct": 0.0,
       "Regret_P90_Pct": 0.0,
       "Win_vs_SBS1_Pct": 80.58,
-      "Tie_vs_SBS1_Pct": 19.41,
-      "Loss_vs_SBS1_Pct": 0.01
+      "Tie_vs_SBS1_Pct": 19.42,
+      "Loss_vs_SBS1_Pct": 0.0
     }
   },
   "statistical_tests_T60": {
