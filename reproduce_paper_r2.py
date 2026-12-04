@@ -45,12 +45,24 @@ SPLIT_CSV = os.path.join(SCRIPT_DIR, "benchmark_1000_train_test_split_ids.csv")
 MEAS_CSV = os.path.join(SCRIPT_DIR, "measurable_features_1000_instances.csv")
 CACHE_PKL = os.path.join(SCRIPT_DIR, "anytime_cvrp_preprocessed_cache.pkl")
 OR_EXCEL = os.path.join(SCRIPT_DIR, "or-tools_gaetano_benchmark_(1,000_random_instances)_20501208_174656.xlsx")
+HGS_REF_EXCEL = os.path.join(SCRIPT_DIR, "hgs_gaetano_benchmark_20500913_125057.xlsx")
 EXPA_CSV = os.path.join(SCRIPT_DIR, "server_output", "review_expA_uchoa_cvrplib_results.csv")
 EXPB_CSV = os.path.join(SCRIPT_DIR, "server_output", "review_expB_gaetano_test200_hgs_and_default.csv")
 OUT_JSON = os.path.join(SCRIPT_DIR, "r2_master_results.json")
 
 PRIMARY_SEED = 93
 N_BOOT = 2000
+
+
+def ensure_cache_exists():
+    """Build anytime_cvrp_preprocessed_cache.pkl from the archived Excel workbook if missing (fresh clone support)."""
+    if not os.path.exists(CACHE_PKL):
+        print(f"Cache '{CACHE_PKL}' not found; building once from '{OR_EXCEL}'...")
+        import sys
+        if SCRIPT_DIR not in sys.path:
+            sys.path.insert(0, SCRIPT_DIR)
+        from anytime_algorithm_selection_10_seeds import load_or_preprocess_data
+        load_or_preprocess_data(data_path=OR_EXCEL, cache_path=CACHE_PKL, force_reload=True)
 
 
 def abbr(name: str) -> str:
@@ -366,6 +378,7 @@ def main():
     results = {"meta": {"T_max": 60.0, "primary_seed": PRIMARY_SEED, "n_boot": N_BOOT}}
 
     print("1. Loading raw split, measurable features, and preprocessed cache...")
+    ensure_cache_exists()
     df_split = pd.read_csv(SPLIT_CSV)
     df_meas = pd.read_csv(MEAS_CSV)
     with open(CACHE_PKL, "rb") as f:
@@ -1269,6 +1282,27 @@ def main():
         },
         "per_instance": u_per_inst,
     }
+
+    # Audit partial 10-minute HGS reference log (492-instance workbook) for full repository provenance
+    if os.path.exists(HGS_REF_EXCEL):
+        df_hgs_ref = pd.read_excel(HGS_REF_EXCEL)
+        ref_rel = ((df_hgs_ref["Avg Cost"] - df_hgs_ref["Best Cost"]) / df_hgs_ref["Best Cost"]) * 100.0
+        ref_zero = int((df_hgs_ref["Avg Cost"] == df_hgs_ref["Best Cost"]).sum())
+        all_tcvrp_ids = set(df_split["Instance"].unique())
+        ov_ref = df_hgs_ref[df_hgs_ref["Instance"].isin(all_tcvrp_ids)]
+        ov_rel = ((ov_ref["Avg Cost"] - ov_ref["Best Cost"]) / ov_ref["Best Cost"]) * 100.0
+        ov_zero = int((ov_ref["Avg Cost"] == ov_ref["Best Cost"]).sum())
+        results["hgs_10min_ref_log_audit"] = {
+            "source_file": os.path.basename(HGS_REF_EXCEL),
+            "total_rows": int(len(df_hgs_ref)),
+            "zero_diff_rows": ref_zero,
+            "zero_diff_pct": round(ref_zero / len(df_hgs_ref) * 100.0, 2),
+            "mean_avg_vs_best_pct": round(float(ref_rel.mean()), 5),
+            "overlap_with_tcvrp_1000": int(len(ov_ref)),
+            "overlap_zero_diff_rows": ov_zero,
+            "overlap_zero_diff_pct": round(ov_zero / len(ov_ref) * 100.0, 2) if len(ov_ref) else 0.0,
+            "overlap_mean_avg_vs_best_pct": round(float(ov_rel.mean()), 5) if len(ov_ref) else 0.0,
+        }
 
     results["meta"]["elapsed_seconds"] = round(time.time() - t_start, 2)
     with open(OUT_JSON, "w", encoding="utf-8") as f:

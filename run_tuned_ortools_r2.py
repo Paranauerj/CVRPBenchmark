@@ -54,6 +54,7 @@ from components.utils import instance_data_parser, solution_parser
 
 SPLIT_CSV = os.path.join(SCRIPT_DIR, "benchmark_1000_train_test_split_ids.csv")
 MEAS_CSV = os.path.join(SCRIPT_DIR, "measurable_features_1000_instances.csv")
+OR_EXCEL = os.path.join(SCRIPT_DIR, "or-tools_gaetano_benchmark_(1,000_random_instances)_20501208_174656.xlsx")
 CACHE_PKL = os.path.join(SCRIPT_DIR, "anytime_cvrp_preprocessed_cache.pkl")
 INSTANCES_DIR = os.path.join(SCRIPT_DIR, "instances", "gaetano")
 OUT_DIR = os.path.join(SCRIPT_DIR, "r2_tuned_ortools_output")
@@ -332,7 +333,10 @@ def test_worker(task):
 
 
 def train_selector_and_get_test_preds():
-    """Train exact LightGBM Ranker (24 measurable + t) on the 800 USAL training instances (T<=60s) and predict on 200 test instances."""
+    """Train exact LightGBM Ranker (24 measurable + t) on the 800 training instances (T<=60s) and predict on 200 test instances."""
+    if not os.path.exists(CACHE_PKL):
+        from anytime_algorithm_selection_10_seeds import load_or_preprocess_data
+        load_or_preprocess_data(data_path=OR_EXCEL, cache_path=CACHE_PKL, force_reload=True)
     df_split = pd.read_csv(SPLIT_CSV)
     df_meas = pd.read_csv(MEAS_CSV)
     with open(CACHE_PKL, "rb") as f:
@@ -570,16 +574,22 @@ def main():
         ci_g = [round(float(np.percentile(gaps_i[bidx].mean(axis=1), 2.5)), 2),
                 round(float(np.percentile(gaps_i[bidx].mean(axis=1), 97.5)), 2)]
 
+        gain_vs_pci = float((df_ev["Default_PCI_GLS"].sum() - df_ev[col].sum()) / df_ev["Default_PCI_GLS"].sum() * 100.0)
         gain_vs_chr = float((df_ev["Default_Chr_GLS"].sum() - df_ev[col].sum()) / df_ev["Default_Chr_GLS"].sum() * 100.0)
         gain_vs_tuned = float((df_ev["Tuned_OR"].sum() - df_ev[col].sum()) / df_ev["Tuned_OR"].sum() * 100.0)
+        d_pci = inst_agg[sum_col].values - inst_agg["PCI_sum"].values
         d_chr = inst_agg[sum_col].values - inst_agg["Chr_sum"].values
         d_tun = inst_agg[sum_col].values - inst_agg["Tuned_sum"].values
+        p_pci = 1.0 if np.allclose(d_pci, 0) else float(stats.wilcoxon(d_pci).pvalue)
         p_chr = 1.0 if np.allclose(d_chr, 0) else float(stats.wilcoxon(d_chr).pvalue)
         p_tun = 1.0 if np.allclose(d_tun, 0) else float(stats.wilcoxon(d_tun).pvalue)
         stage2_summary[col] = {
             "Gap_Query_Pct": round(float(gaps_q.mean()), 2),
             "Gap_EqualInst_Pct": round(float(gaps_i.mean()), 2),
             "Gap_EqualInst_CI95": ci_g,
+            "Gain_vs_Default_PCI_Pct": round(gain_vs_pci, 2),
+            "Gain_vs_Default_PCI_CI95": boot_gain_ci(inst_agg["PCI_sum"].values, inst_agg[sum_col].values),
+            "Wilcoxon_p_vs_Default_PCI": p_pci,
             "Gain_vs_Default_Chr_Pct": round(gain_vs_chr, 2),
             "Gain_vs_Default_Chr_CI95": boot_gain_ci(inst_agg["Chr_sum"].values, inst_agg[sum_col].values),
             "Wilcoxon_p_vs_Default_Chr": p_chr,

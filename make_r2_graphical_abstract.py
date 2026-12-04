@@ -12,11 +12,21 @@ import matplotlib.patches as patches
 plt.rcParams["font.family"] = "sans-serif"
 plt.rcParams["font.sans-serif"] = ["DejaVu Sans", "Arial", "Helvetica"]
 
-CODE_DIR = r"C:\Users\João Paulo\OneDrive\USAL\Codes\CVRPBenchmark"
-PAPER_DIR = r"C:\Users\João Paulo\OneDrive\USAL\Articulos\latex\els-cas-templates"
+CODE_DIR = os.path.dirname(os.path.abspath(__file__))
+PAPER_DIR = os.environ.get("PAPER_OUT_DIR", os.path.join(CODE_DIR, "r2_figures"))
+os.makedirs(PAPER_DIR, exist_ok=True)
+
+OR_EXCEL = os.path.join(CODE_DIR, "or-tools_gaetano_benchmark_(1,000_random_instances)_20501208_174656.xlsx")
+CACHE_PKL = os.path.join(CODE_DIR, "anytime_cvrp_preprocessed_cache.pkl")
+if not os.path.exists(CACHE_PKL):
+    import sys
+    if CODE_DIR not in sys.path:
+        sys.path.insert(0, CODE_DIR)
+    from anytime_algorithm_selection_10_seeds import load_or_preprocess_data
+    load_or_preprocess_data(data_path=OR_EXCEL, cache_path=CACHE_PKL, force_reload=True)
 
 # Load real fixed-cohort N>=120 trajectories for Card 2 mini-plot
-with open(os.path.join(CODE_DIR, "anytime_cvrp_preprocessed_cache.pkl"), "rb") as f:
+with open(CACHE_PKL, "rb") as f:
     cache = pickle.load(f)
 df = cache["df_decisions"]
 df60 = df[df["Time_Budget"] <= 60.0 + 1e-9]

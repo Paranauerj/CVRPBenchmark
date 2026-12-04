@@ -180,3 +180,31 @@ Tasks automatically saved to `server_output/`:
 ## License
 
 Specify your license here (MIT, Apache 2.0, etc.)
+
+
+## Reproducing Paper Results (Revision 2 — *Computers and Electrical Engineering*)
+
+All tables, statistical tests, ablations, published AAS baselines (Jesus et al., 2020; Huerta et al., 2020), fixed-cohort analyses, and figures reported in *"Anytime Algorithm Selection for the Capacitated Vehicle Routing Problem Under Operational Time Constraints"* (Revision 2) are reproducible directly from the archived benchmark files in this repository:
+
+- **Primary benchmark & ML analysis (`r2_master_results.json`):**
+  ```bash
+  python reproduce_paper_r2.py
+  ```
+  On a fresh clone, `reproduce_paper_r2.py` automatically builds the preprocessed trajectory cache from `or-tools_gaetano_benchmark_(1,000_random_instances)_20501208_174656.xlsx` and evaluates all models under $T_i = \min(0.5 N_i, 60\,\text{s})$ on `benchmark_1000_train_test_split_ids.csv` using the 24 pre-execution measurable features in `measurable_features_1000_instances.csv` (re-extractable via `python extract_measurable_features.py`).
+
+- **Hardware-matched tuned OR-Tools & uniform-fleet validation (`r2_tuned_ortools_results.json`):**
+  ```bash
+  python run_tuned_ortools_r2.py --workers 8
+  ```
+
+- **Publication figures & graphical abstract:**
+  ```bash
+  python generate_r2_figures_and_ga.py
+  python make_r2_graphical_abstract.py
+  ```
+  *(Set `PAPER_OUT_DIR` to override the default `./r2_figures` output directory.)*
+
+- **Archived external baseline logs:**
+  - CVRPLIB Set X ($N \le 200$): `server_output/review_expA_uchoa_cvrplib_results.csv`
+  - T-CVRP 200-test matched-budget HGS-CVRP & OR-Tools Default: `server_output/review_expB_gaetano_test200_hgs_and_default.csv`
+  - Reference BKS `.sol` files: `instances/gaetano/*.sol` (all 1,000 T-CVRP instances match `BKS Cost` in the OR-Tools workbook)
